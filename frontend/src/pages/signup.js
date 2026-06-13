@@ -1,106 +1,112 @@
 import React, { useState } from "react";
-import axios from "axios";
+import { Link, useNavigate, Navigate } from "react-router-dom";
+import API from "../api/api";
+import { useAuth } from "../context/AuthContext";
+import "./Auth.css";
 
 function Signup() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
-  const [message, setMessage] = useState("");
+  const [formData, setFormData] = useState({ name: "", email: "", password: "" });
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
+  const { isAuthenticated, ready } = useAuth();
+  const navigate = useNavigate();
+
+  if (ready && isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    setError("");
+    setSuccess("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError("");
     try {
-      // You can change localhost:5000 later to your deployed backend URL
-      const res = await axios.post("http://localhost:5000/api/auth/signup", formData);
-      setMessage(res.data.msg || "Signup successful!");
+      await API.post("/auth/signup", formData);
+      setSuccess("Account created! Redirecting to sign in…");
+      setTimeout(() => navigate("/login"), 1500);
     } catch (err) {
-      console.error(err);
-      setMessage(err.response?.data?.msg || "Signup failed!");
+      setError(err.response?.data?.msg || "Signup failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div style={styles.container}>
-      <form onSubmit={handleSubmit} style={styles.form}>
-        <h2>Signup</h2>
+    <div className="auth-page">
+      <div className="auth-card card">
+        <div className="auth-header">
+          <h1 className="auth-title">Create account</h1>
+          <p className="auth-subtitle">Start building your professional resume</p>
+        </div>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          value={formData.name}
-          onChange={handleChange}
-          style={styles.input}
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          style={styles.input}
-          required
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          style={styles.input}
-          required
-        />
-        <button type="submit" style={styles.button}>Signup</button>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label className="form-label" htmlFor="name">Full name</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              className="form-input"
+              placeholder="Jane Doe"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              autoComplete="name"
+            />
+          </div>
 
-        {message && <p style={styles.message}>{message}</p>}
-      </form>
+          <div className="form-group">
+            <label className="form-label" htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              className="form-input"
+              placeholder="you@example.com"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              autoComplete="email"
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              className="form-input"
+              placeholder="Min. 6 characters"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              minLength={6}
+              autoComplete="new-password"
+            />
+          </div>
+
+          {error && <p className="form-error">{error}</p>}
+          {success && <p className="form-success">{success}</p>}
+
+          <button type="submit" className="btn btn-primary btn-full btn-lg" disabled={loading}>
+            {loading ? "Creating account…" : "Create account"}
+          </button>
+        </form>
+
+        <p className="auth-footer">
+          Already have an account?{" "}
+          <Link to="/login" className="auth-link">Sign in</Link>
+        </p>
+      </div>
     </div>
   );
 }
-
-const styles = {
-  container: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    height: "100vh",
-    background: "#f0f2f5",
-  },
-  form: {
-    background: "#fff",
-    padding: "2rem",
-    borderRadius: "10px",
-    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-    width: "300px",
-    display: "flex",
-    flexDirection: "column",
-  },
-  input: {
-    marginBottom: "1rem",
-    padding: "0.5rem",
-    border: "1px solid #ccc",
-    borderRadius: "5px",
-  },
-  button: {
-    background: "#007bff",
-    color: "#fff",
-    border: "none",
-    padding: "0.7rem",
-    borderRadius: "5px",
-    cursor: "pointer",
-  },
-  message: {
-    marginTop: "1rem",
-    textAlign: "center",
-    color: "green",
-  },
-};
 
 export default Signup;

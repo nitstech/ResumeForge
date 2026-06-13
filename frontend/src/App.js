@@ -1,40 +1,38 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import Signup from "./pages/signup";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import Layout from "./components/Layout";
+import PrivateRoute from "./routes/Privateroute";
+
+import Landing from "./pages/Landing";
+import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import ResumeForm from "./pages/ResumeForm";
+import ResumePreview from "./pages/ResumePreview";
+import LiveEditor from "./pages/LiveEditor";
+import ResumeAnalyzer from "./pages/ResumeAnalyzer";
 
 function App() {
   return (
-    <Router>
-      <nav style={styles.navbar}>
-        <Link to="/" style={styles.link}>Signup</Link>
-        <Link to="/login" style={styles.link}>Login</Link>
-        <Link to="/dashboard" style={styles.link}>Dashboard</Link>
-      </nav>
+    <AuthProvider>
+      <Router>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/login" element={<Login />} />
 
-      <Routes>
-        <Route path="/" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
-    </Router>
+            <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+            <Route path="/resume/edit" element={<PrivateRoute><ResumeForm /></PrivateRoute>} />
+            <Route path="/resume/live" element={<PrivateRoute><LiveEditor /></PrivateRoute>} />
+            <Route path="/resume/analyze" element={<PrivateRoute><ResumeAnalyzer /></PrivateRoute>} />
+            <Route path="/resume/preview" element={<PrivateRoute><ResumePreview /></PrivateRoute>} />
+          </Routes>
+        </Layout>
+      </Router>
+    </AuthProvider>
   );
 }
-
-const styles = {
-  navbar: {
-    display: "flex",
-    justifyContent: "center",
-    gap: "20px",
-    background: "#222",
-    padding: "1rem",
-  },
-  link: {
-    color: "white",
-    textDecoration: "none",
-    fontWeight: "bold",
-  },
-};
 
 export default App;

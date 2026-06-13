@@ -1,0 +1,316 @@
+/* Shared resume document styles for all templates */
+
+.rd.resume-paper {
+  background: #fff;
+  color: #1a1a2e;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ── Classic ── */
+.rd-classic-header {
+  text-align: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid #1a1a2e;
+  margin-bottom: 1.25rem;
+}
+
+.rd-classic-name {
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rd-classic-role {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0 0 0.5rem;
+  font-style: italic;
+  font-family: var(--font);
+}
+
+.rd-classic-contact,
+.rd-classic-social {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #444;
+  font-family: var(--font);
+}
+
+.rd-classic-social {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.rd-classic-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.rd-classic-skill {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.55rem;
+  background: #f0f0f5;
+  border-radius: 4px;
+  font-family: var(--font);
+}
+
+/* ── Modern (two-column) ── */
+.rd-modern {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  font-family: var(--font);
+}
+
+.rd-modern-sidebar {
+  background: #1e293b;
+  color: #f1f5f9;
+  padding: 2rem 1.25rem;
+}
+
+.rd-modern-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  line-height: 1.2;
+  font-family: var(--font);
+}
+
+.rd-modern-role {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0 0 1.5rem;
+}
+
+.rd-sidebar-section {
+  margin-bottom: 1.25rem;
+}
+
+.rd-sidebar-section h3 {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  margin: 0 0 0.5rem;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 0.3rem;
+}
+
+.rd-sidebar-text {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  margin: 0.2rem 0;
+  word-break: break-all;
+}
+
+.rd-modern-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.rd-modern-skill {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.45rem;
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 3px;
+  color: #c7d2fe;
+}
+
+.rd-sidebar-cert {
+  margin-bottom: 0.5rem;
+}
+
+.rd-sidebar-cert strong {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.rd-sidebar-cert span {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.rd-modern-main {
+  padding: 2rem 2rem 2rem 1.75rem;
+}
+
+/* ── Minimal ── */
+.rd-minimal {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  padding: 2.5rem 3rem !important;
+}
+
+.rd-minimal-header h1 {
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.rd-minimal-role {
+  color: #666;
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.rd-minimal-contact {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.rd-minimal-social {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: #6366f1;
+  margin-top: 0.35rem;
+}
+
+.rd-minimal-section {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #eee;
+}
+
+.rd-minimal-section h2 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #999;
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.rd-minimal-section p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #333;
+  margin: 0.3rem 0;
+}
+
+.rd-minimal-summary {
+  font-size: 0.92rem !important;
+  line-height: 1.7 !important;
+  color: #444 !important;
+}
+
+.rd-minimal-entry {
+  margin-bottom: 1rem;
+}
+
+.rd-minimal-entry-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 0.25rem;
+  gap: 1rem;
+}
+
+.rd-minimal-entry-top span:last-child {
+  color: #999;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+/* ── Shared section styles ── */
+.rd-section {
+  margin-bottom: 1.25rem;
+}
+
+.rd-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #1a1a2e;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.3rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font);
+}
+
+.rd-body {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #333;
+  margin: 0;
+}
+
+.rd-entry {
+  margin-bottom: 0.85rem;
+}
+
+.rd-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.rd-date {
+  font-size: 0.78rem;
+  color: #666;
+  white-space: nowrap;
+  font-family: var(--font);
+}
+
+.rd-company {
+  font-size: 0.85rem;
+  color: #555;
+  margin: 0 0 0.3rem;
+}
+
+.rd-company-inline {
+  font-weight: 400;
+  color: #555;
+  font-size: 0.88rem;
+}
+
+.rd-tech {
+  font-size: 0.78rem;
+  color: #6366f1;
+  margin: 0.15rem 0;
+  font-family: var(--font);
+}
+
+.rd-link {
+  font-size: 0.75rem;
+  color: #6366f1;
+  font-family: var(--font);
+}
+
+@media (max-width: 600px) {
+  .rd-modern {
+    grid-template-columns: 1fr;
+  }
+
+  .rd-entry-head,
+  .rd-minimal-entry-top {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
+@media print {
+  .rd.resume-paper {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .rd-modern {
+    grid-template-columns: 200px 1fr;
+  }
+}
