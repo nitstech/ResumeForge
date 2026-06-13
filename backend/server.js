@@ -1,29 +1,36 @@
-require("dotenv").config();
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import dotenv from "dotenv";
 
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-const authRoutes = require("./routes/auth"); // ✅ Import route
-console.log("Mongo URI:", process.env.MONGO_URI);
+import authRoutes from "./routes/auth.js";
+import userRoutes from "./routes/user.js";
+import resumeRoutes from "./routes/resume.js";
+
+dotenv.config();
 
 const app = express();
+
+// 🔴 THIS MUST EXIST
 app.use(express.json());
 app.use(cors());
 
+// 🔴 MongoDB connection MUST exist
 mongoose
-  .connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.error("DB Connection Error:", err));
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.error("Mongo error:", err));
 
-// ✅ Use route
+// routes
 app.use("/api/auth", authRoutes);
+app.use("/api/user", userRoutes);
+app.use("/api/resume", resumeRoutes);
 
 app.get("/", (req, res) => {
   res.send("Welcome to Resume Platform API 🚀");
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
